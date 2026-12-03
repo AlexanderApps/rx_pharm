@@ -1,6 +1,6 @@
 """Builds rxpharm/rxpharm/sidebar/rxpharm/rxpharm.json. ★ = claimed (opens under RxPharm)."""
 import json
-NOW = "2026-12-03 12:30:00.000000"
+NOW = "2026-12-03 17:45:00.000000"
 L = lambda label, to, kind="DocType", icon=None, claim=False, **kw: dict(type="Link", label=label, link_to=to, link_type=kind, icon=icon, claim=claim, **kw)
 S = lambda label, icon, closed=False: dict(type="Section Break", label=label, icon=icon, closed=closed)
 SPEC = [
@@ -75,6 +75,7 @@ SPEC = [
 	L("Pings Report", "Pings", "Report", "megaphone"),
 	L("Requests Report", "Customer Requests", "Report", "hand-helping"),
 	L("Invoice Imports Report", "Supplier Invoice Imports", "Report", "file-input"),
+	L("Substitutions", "Substitutions", "Report", "repeat"),
 	S("Setup", "settings", closed=True),
 	L("Branches", "Rx Branch", icon="store", claim=True),
 	L("Staff", "Rx Staff", icon="id-card", claim=True),
