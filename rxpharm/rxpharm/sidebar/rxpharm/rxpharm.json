@@ -1,6 +1,6 @@
 {
  "app": "rxpharm",
- "creation": "2026-12-03 12:00:00.000000",
+ "creation": "2026-12-03 12:30:00.000000",
  "docstatus": 0,
  "doctype": "Sidebar",
  "header_icon": "pill",
@@ -43,14 +43,15 @@
    "child": 0,
    "collapsible": 1,
    "hidden": 0,
-   "indent": 1,
+   "indent": 0,
    "is_default_module": 0,
    "keep_closed": 0,
    "open_in_new_tab": 0,
    "show_arrow": 0,
    "type": "Section Break",
    "label": "Sell",
-   "link_type": "DocType"
+   "link_type": "DocType",
+   "icon": "shopping-bag"
   },
   {
    "added": 0,
@@ -201,14 +202,15 @@
    "child": 0,
    "collapsible": 1,
    "hidden": 0,
-   "indent": 1,
+   "indent": 0,
    "is_default_module": 0,
    "keep_closed": 0,
    "open_in_new_tab": 0,
    "show_arrow": 0,
    "type": "Section Break",
    "label": "Buy",
-   "link_type": "DocType"
+   "link_type": "DocType",
+   "icon": "shopping-cart"
   },
   {
    "added": 0,
@@ -311,14 +313,15 @@
    "child": 0,
    "collapsible": 1,
    "hidden": 0,
-   "indent": 1,
+   "indent": 0,
    "is_default_module": 0,
    "keep_closed": 0,
    "open_in_new_tab": 0,
    "show_arrow": 0,
    "type": "Section Break",
    "label": "Stock",
-   "link_type": "DocType"
+   "link_type": "DocType",
+   "icon": "package"
   },
   {
    "added": 0,
@@ -437,14 +440,15 @@
    "child": 0,
    "collapsible": 1,
    "hidden": 0,
-   "indent": 1,
+   "indent": 0,
    "is_default_module": 0,
    "keep_closed": 1,
    "open_in_new_tab": 0,
    "show_arrow": 0,
    "type": "Section Break",
    "label": "More Stock",
-   "link_type": "DocType"
+   "link_type": "DocType",
+   "icon": "boxes"
   },
   {
    "added": 0,
@@ -531,14 +535,15 @@
    "child": 0,
    "collapsible": 1,
    "hidden": 0,
-   "indent": 1,
+   "indent": 0,
    "is_default_module": 0,
    "keep_closed": 0,
    "open_in_new_tab": 0,
    "show_arrow": 0,
    "type": "Section Break",
    "label": "Care",
-   "link_type": "DocType"
+   "link_type": "DocType",
+   "icon": "heart-pulse"
   },
   {
    "added": 0,
@@ -657,14 +662,15 @@
    "child": 0,
    "collapsible": 1,
    "hidden": 0,
-   "indent": 1,
+   "indent": 0,
    "is_default_module": 0,
    "keep_closed": 0,
    "open_in_new_tab": 0,
    "show_arrow": 0,
    "type": "Section Break",
    "label": "Accounts",
-   "link_type": "DocType"
+   "link_type": "DocType",
+   "icon": "landmark"
   },
   {
    "added": 0,
@@ -783,14 +789,15 @@
    "child": 0,
    "collapsible": 1,
    "hidden": 0,
-   "indent": 1,
+   "indent": 0,
    "is_default_module": 0,
    "keep_closed": 1,
    "open_in_new_tab": 0,
    "show_arrow": 0,
    "type": "Section Break",
    "label": "Reports",
-   "link_type": "DocType"
+   "link_type": "DocType",
+   "icon": "chart-column"
   },
   {
    "added": 0,
@@ -805,7 +812,8 @@
    "type": "Link",
    "label": "Sales and Expenses",
    "link_type": "Report",
-   "link_to": "Sales and Expenses"
+   "link_to": "Sales and Expenses",
+   "icon": "chart-line"
   },
   {
    "added": 0,
@@ -820,7 +828,8 @@
    "type": "Link",
    "label": "Customer Sales",
    "link_type": "Report",
-   "link_to": "Customer Sales"
+   "link_to": "Customer Sales",
+   "icon": "user-round-search"
   },
   {
    "added": 0,
@@ -835,7 +844,8 @@
    "type": "Link",
    "label": "Services Sold",
    "link_type": "Report",
-   "link_to": "Services Sold"
+   "link_to": "Services Sold",
+   "icon": "stethoscope"
   },
   {
    "added": 0,
@@ -850,7 +860,8 @@
    "type": "Link",
    "label": "Gross Profit",
    "link_type": "Report",
-   "link_to": "Gross Profit"
+   "link_to": "Gross Profit",
+   "icon": "trending-up"
   },
   {
    "added": 0,
@@ -865,7 +876,8 @@
    "type": "Link",
    "label": "Stock Balance",
    "link_type": "Report",
-   "link_to": "Stock Balance"
+   "link_to": "Stock Balance",
+   "icon": "scale"
   },
   {
    "added": 0,
@@ -880,7 +892,8 @@
    "type": "Link",
    "label": "Stock Usage",
    "link_type": "Report",
-   "link_to": "Stock Usage"
+   "link_to": "Stock Usage",
+   "icon": "chart-bar"
   },
   {
    "added": 0,
@@ -895,7 +908,8 @@
    "type": "Link",
    "label": "Expired and Damaged",
    "link_type": "Report",
-   "link_to": "Expired and Damaged"
+   "link_to": "Expired and Damaged",
+   "icon": "calendar-x"
   },
   {
    "added": 0,
@@ -910,7 +924,8 @@
    "type": "Link",
    "label": "Stock by Area",
    "link_type": "Report",
-   "link_to": "Stock by Area"
+   "link_to": "Stock by Area",
+   "icon": "grid-2x2"
   },
   {
    "added": 0,
@@ -925,7 +940,8 @@
    "type": "Link",
    "label": "Area Utilisation",
    "link_type": "Report",
-   "link_to": "Area Utilisation"
+   "link_to": "Area Utilisation",
+   "icon": "gauge"
   },
   {
    "added": 0,
@@ -940,7 +956,8 @@
    "type": "Link",
    "label": "Items by Location",
    "link_type": "Report",
-   "link_to": "Items by Location"
+   "link_to": "Items by Location",
+   "icon": "map-pin"
   },
   {
    "added": 0,
@@ -955,7 +972,8 @@
    "type": "Link",
    "label": "Count Variance",
    "link_type": "Report",
-   "link_to": "Count Variance"
+   "link_to": "Count Variance",
+   "icon": "diff"
   },
   {
    "added": 0,
@@ -970,7 +988,8 @@
    "type": "Link",
    "label": "Controlled Stock",
    "link_type": "Report",
-   "link_to": "Controlled Stock"
+   "link_to": "Controlled Stock",
+   "icon": "lock"
   },
   {
    "added": 0,
@@ -985,7 +1004,8 @@
    "type": "Link",
    "label": "Controlled Drug Register",
    "link_type": "Report",
-   "link_to": "Controlled Drug Register"
+   "link_to": "Controlled Drug Register",
+   "icon": "book-lock"
   },
   {
    "added": 0,
@@ -1000,7 +1020,8 @@
    "type": "Link",
    "label": "Controlled Daily Consumption",
    "link_type": "Report",
-   "link_to": "Controlled Daily Consumption"
+   "link_to": "Controlled Daily Consumption",
+   "icon": "chart-line"
   },
   {
    "added": 0,
@@ -1015,7 +1036,8 @@
    "type": "Link",
    "label": "Accounts Receivable",
    "link_type": "Report",
-   "link_to": "Accounts Receivable"
+   "link_to": "Accounts Receivable",
+   "icon": "arrow-down-to-line"
   },
   {
    "added": 0,
@@ -1030,7 +1052,8 @@
    "type": "Link",
    "label": "Accounts Payable",
    "link_type": "Report",
-   "link_to": "Accounts Payable"
+   "link_to": "Accounts Payable",
+   "icon": "arrow-up-from-line"
   },
   {
    "added": 0,
@@ -1045,7 +1068,8 @@
    "type": "Link",
    "label": "General Ledger",
    "link_type": "Report",
-   "link_to": "General Ledger"
+   "link_to": "General Ledger",
+   "icon": "book-open"
   },
   {
    "added": 0,
@@ -1060,7 +1084,8 @@
    "type": "Link",
    "label": "Profit and Loss",
    "link_type": "Report",
-   "link_to": "Profit and Loss Statement"
+   "link_to": "Profit and Loss Statement",
+   "icon": "chart-pie"
   },
   {
    "added": 0,
@@ -1075,7 +1100,8 @@
    "type": "Link",
    "label": "Pings Report",
    "link_type": "Report",
-   "link_to": "Pings"
+   "link_to": "Pings",
+   "icon": "megaphone"
   },
   {
    "added": 0,
@@ -1090,7 +1116,8 @@
    "type": "Link",
    "label": "Requests Report",
    "link_type": "Report",
-   "link_to": "Customer Requests"
+   "link_to": "Customer Requests",
+   "icon": "hand-helping"
   },
   {
    "added": 0,
@@ -1105,21 +1132,23 @@
    "type": "Link",
    "label": "Invoice Imports Report",
    "link_type": "Report",
-   "link_to": "Supplier Invoice Imports"
+   "link_to": "Supplier Invoice Imports",
+   "icon": "file-input"
   },
   {
    "added": 0,
    "child": 0,
    "collapsible": 1,
    "hidden": 0,
-   "indent": 1,
+   "indent": 0,
    "is_default_module": 0,
    "keep_closed": 1,
    "open_in_new_tab": 0,
    "show_arrow": 0,
    "type": "Section Break",
    "label": "Setup",
-   "link_type": "DocType"
+   "link_type": "DocType",
+   "icon": "settings"
   },
   {
    "added": 0,
@@ -1346,7 +1375,7 @@
    "icon": "history"
   }
  ],
- "modified": "2026-12-03 12:00:00.000000",
+ "modified": "2026-12-03 12:30:00.000000",
  "modified_by": "Administrator",
  "module": "RxPharm",
  "name": "RxPharm",
