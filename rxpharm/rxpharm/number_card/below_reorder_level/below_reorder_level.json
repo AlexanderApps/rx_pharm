@@ -1,0 +1,20 @@
+{
+ "creation": "2026-12-03 12:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Number Card",
+ "idx": 0,
+ "is_public": 1,
+ "is_standard": 1,
+ "label": "Below Reorder Level",
+ "modified": "2026-12-03 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "RxPharm",
+ "owner": "Administrator",
+ "show_percentage_stats": 0,
+ "name": "Below Reorder Level",
+ "type": "Custom",
+ "document_type": "Item",
+ "method": "rxpharm.dashboard.below_reorder",
+ "color": "#d97706",
+ "filters_json": "[]"
+}
