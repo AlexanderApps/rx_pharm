@@ -34,8 +34,8 @@
    "show_arrow": 0,
    "type": "Link",
    "label": "Dashboard",
-   "link_type": "Dashboard",
-   "link_to": "RxPharm",
+   "link_type": "Page",
+   "link_to": "rx-dashboard",
    "icon": "chart-column"
   },
   {
@@ -1503,7 +1503,7 @@
    "icon": "history"
   }
  ],
- "modified": "2026-12-04 04:30:00.000000",
+ "modified": "2026-12-04 23:45:00.000000",
  "modified_by": "Administrator",
  "module": "RxPharm",
  "name": "RxPharm",
