@@ -1,6 +1,6 @@
 """Builds rxpharm/rxpharm/sidebar/rxpharm/rxpharm.json. ★ = claimed (opens under RxPharm)."""
 import json
-NOW = "2026-12-03 17:45:00.000000"
+NOW = "2026-12-04 03:45:00.000000"
 L = lambda label, to, kind="DocType", icon=None, claim=False, **kw: dict(type="Link", label=label, link_to=to, link_type=kind, icon=icon, claim=claim, **kw)
 S = lambda label, icon, closed=False: dict(type="Section Break", label=label, icon=icon, closed=closed)
 SPEC = [
@@ -30,6 +30,7 @@ SPEC = [
 	L("Stock Entries", "Stock Entry", icon="arrow-left-right", claim=True),
 	L("Count", "rx-count", "Page", "scan-barcode"),
 	L("Count Sessions", "Rx Stock Count Session", icon="clipboard-check", claim=True),
+	L("Stock Advice", "stock-advice", "Page", "lightbulb"),
 	L("Warehouses", "Warehouse", icon="warehouse", claim=True),
 	S("More Stock", "boxes", closed=True),
 	L("Stock Reconciliations", "Stock Reconciliation", icon="scale", claim=True),
@@ -37,6 +38,8 @@ SPEC = [
 	L("Count Sheets", "Rx Stock Count Sheet", icon="clipboard-list", claim=True),
 	L("Shelf Locations", "Rx Shelf Location", icon="map-pin", claim=True),
 	L("Logistic Areas", "Rx Logistic Area", icon="grid-2x2", claim=True),
+	L("Demand Profiles", "Rx Demand Profile", icon="activity", claim=True),
+	L("Stock Advice Log", "Rx Stock Advice", icon="list-checks", claim=True),
 	S("Care", "heart-pulse"),
 	L("Chronic Medication", "Rx Chronic Medication", icon="pill", claim=True),
 	L("Refills Due", "Refills Due", "Report", "calendar-clock"),
@@ -76,6 +79,9 @@ SPEC = [
 	L("Requests Report", "Customer Requests", "Report", "hand-helping"),
 	L("Invoice Imports Report", "Supplier Invoice Imports", "Report", "file-input"),
 	L("Substitutions", "Substitutions", "Report", "repeat"),
+	L("Demand Forecast", "Demand Forecast", "Report", "chart-line"),
+	L("Stock Cover", "Stock Cover", "Report", "gauge"),
+	L("Forecast Accuracy", "Forecast Accuracy", "Report", "target"),
 	S("Setup", "settings", closed=True),
 	L("Branches", "Rx Branch", icon="store", claim=True),
 	L("Staff", "Rx Staff", icon="id-card", claim=True),
