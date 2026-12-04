@@ -1,6 +1,6 @@
 {
  "app": "rxpharm",
- "creation": "2026-12-04 03:45:00.000000",
+ "creation": "2026-12-04 04:30:00.000000",
  "docstatus": 0,
  "doctype": "Sidebar",
  "header_icon": "pill",
@@ -148,6 +148,22 @@
    "link_type": "DocType",
    "link_to": "Delivery Note",
    "icon": "truck"
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 1,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Product Bundles",
+   "link_type": "DocType",
+   "link_to": "Product Bundle",
+   "icon": "package-plus"
   },
   {
    "added": 0,
@@ -1487,7 +1503,7 @@
    "icon": "history"
   }
  ],
- "modified": "2026-12-04 03:45:00.000000",
+ "modified": "2026-12-04 04:30:00.000000",
  "modified_by": "Administrator",
  "module": "RxPharm",
  "name": "RxPharm",
