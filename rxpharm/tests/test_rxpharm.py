@@ -49,6 +49,12 @@ class TestRxPharm(IntegrationTestCase):
 		)
 		self.assertEqual(rows, ())
 
+	def test_lands_inside_the_desk(self):
+		"""The rail opens a module at its sidebar's first link: never a URL (the POS)."""
+		for m in MODULES:
+			first = next(r for r in frappe.get_doc("Sidebar", m).items if r.type == "Link")
+			self.assertNotEqual(first.link_type, "URL", m)
+
 	def test_every_link_exists(self):
 		for m in MODULES:
 			for row in frappe.get_doc("Sidebar", m).items:

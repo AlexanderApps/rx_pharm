@@ -9,7 +9,7 @@ Another RxPharm module may list it too, unclaimed: a sidebar that lists an entit
 import json
 import os
 
-NOW = "2026-12-05 12:00:00.000000"
+NOW = "2026-12-05 12:40:00.000000"
 L = lambda label, to, kind="DocType", icon=None, claim=True, **kw: dict(
 	type="Link", label=label, link_to=to, link_type=kind, icon=icon, claim=claim, **kw
 )
@@ -31,8 +31,9 @@ MODULES = {
 		"Sell",
 		"store",
 		[
-			L("POS", None, "URL", "monitor", claim=False, url="/pos"),
+			# a sidebar's first link is where the rail opens it: not the POS, a URL outside the desk
 			L("Sales Invoices", "Sales Invoice", icon="receipt"),
+			L("POS", None, "URL", "monitor", claim=False, url="/pos"),
 			L("Customers", "Customer", icon="users"),
 			L("Quotations", "Quotation", icon="file-text"),
 			L("Customer Requests", "Rx Customer Request", icon="hand-helping"),
