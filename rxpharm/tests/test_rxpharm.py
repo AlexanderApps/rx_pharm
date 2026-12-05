@@ -2,6 +2,8 @@
 bench --site <test-site> run-tests --module rxpharm.tests.test_rxpharm
 """
 
+from unittest.mock import patch
+
 import frappe
 from frappe.tests import IntegrationTestCase
 
@@ -66,3 +68,23 @@ class TestRxPharm(IntegrationTestCase):
 		for fn in (dashboard.below_reorder, dashboard.expiring, dashboard.refills_due):
 			self.assertIsInstance(fn()["value"], int)
 		self.assertEqual(frappe.get_doc("Dashboard", "RxPharm").cards[0].card, "Sales Today")
+
+	def test_optional_link_follows_its_app(self):
+		"""MediScope (rx_pharmily's page) is in Care exactly while the page exists."""
+		def listed():
+			return bool(frappe.db.exists("Sidebar Item", {"parent": "RxPharm Care", "link_type": "Page", "link_to": "mediscope"}))
+
+		if not frappe.db.exists("Page", "mediscope"):
+			install.tidy_optional_links()
+			self.assertFalse(listed())
+			return
+		install.tidy_optional_links()
+		self.assertTrue(listed())
+		with patch("rxpharm.install._exists", return_value=False):  # as if rx_pharmily were gone
+			install.tidy_optional_links()
+		self.assertFalse(listed())
+		install.tidy_optional_links()  # back, in its place
+		self.assertTrue(listed())
+		labels = [r.label for r in frappe.get_doc("Sidebar", "RxPharm Care").items]
+		self.assertEqual(labels.index("MediScope"), labels.index("Patient Vitals") + 1)
+		frappe.db.rollback()

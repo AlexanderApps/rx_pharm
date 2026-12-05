@@ -22,5 +22,7 @@ add_to_apps_screen = [
 # RxPharm is the staff's desk
 rx_staff_desk = ["rxpharm"]
 
-after_migrate = "rxpharm.install.check_order"
+after_migrate = ["rxpharm.install.check_order", "rxpharm.install.tidy_optional_links"]
+after_app_install = "rxpharm.install.tidy_optional_links"
+after_app_uninstall = "rxpharm.install.tidy_optional_links"
 after_install = "rxpharm.install.check_order"

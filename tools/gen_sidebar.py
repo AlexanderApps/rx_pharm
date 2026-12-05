@@ -9,7 +9,7 @@ Another RxPharm module may list it too, unclaimed: a sidebar that lists an entit
 import json
 import os
 
-NOW = "2026-12-05 12:40:00.000000"
+NOW = "2026-12-05 13:20:00.000000"
 L = lambda label, to, kind="DocType", icon=None, claim=True, **kw: dict(
 	type="Link", label=label, link_to=to, link_type=kind, icon=icon, claim=claim, **kw
 )
@@ -115,6 +115,8 @@ MODULES = {
 			L("Refills Due", "Refills Due", "Report", "calendar-clock"),
 			L("Referrals", "Rx Referral", icon="send"),
 			L("Patient Vitals", "Patient Vitals", "Report", "activity"),
+			# rx_pharmily's: kept only while it is installed (rxpharm.install.OPTIONAL)
+			L("MediScope", "mediscope", "Page", "radar"),
 			S("Setup", "settings", closed=True),
 			L("Conditions", "Rx Condition", icon="stethoscope"),
 			L("Test Types", "Rx Test Type", icon="test-tube"),
