@@ -1,4 +1,4 @@
-"""RxPharm's sidebar claims everyday doctypes (Item, Sales Invoice...) so they open under it.
+"""RxPharm's sidebars claim everyday doctypes (Item, Sales Invoice...) so they open under it.
 Frappe gives a doctype to the last-installed app that claims it, so RxPharm has to stay the
 last-installed of the apps that claim the same doctypes."""
 
@@ -10,12 +10,12 @@ APP = "rxpharm"
 
 
 def claimed() -> set[str]:
-	"""The doctypes RxPharm's sidebar claims."""
+	"""What RxPharm's sidebars claim (one per RxPharm module)."""
 	return set(
-		frappe.get_all(
-			"Sidebar Item",
-			{"parent": "RxPharm", "parenttype": "Sidebar", "is_default_module": 1},
-			pluck="link_to",
+		frappe.db.sql_list(
+			"""select i.link_to from `tabSidebar Item` i join `tabSidebar` s on s.name = i.parent
+			where i.parenttype = 'Sidebar' and i.is_default_module = 1 and s.app = %s""",
+			APP,
 		)
 	)
 

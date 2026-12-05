@@ -1,4 +1,4 @@
-"""RxPharm: the sidebar claims everyday doctypes, the dashboard cards answer.
+"""RxPharm: one sidebar per module, claims that keep everyday work under RxPharm, the dashboard cards.
 bench --site <test-site> run-tests --module rxpharm.tests.test_rxpharm
 """
 
@@ -7,26 +7,54 @@ from frappe.tests import IntegrationTestCase
 
 from rxpharm import dashboard, install
 
+MODULES = ["RxPharm", "RxPharm Sell", "RxPharm Stock", "RxPharm Buy", "RxPharm Care", "RxPharm Money", "RxPharm Setup"]
+KIND = {"DocType": "DocType", "Report": "Report", "Page": "Page", "Dashboard": "Dashboard"}
+
 
 class TestRxPharm(IntegrationTestCase):
-	def test_sidebar_and_claims(self):
-		from frappe.boot import build_entity_module_map, get_module_sidebars
+	def test_modules_sidebars_and_dock(self):
+		from frappe.boot import get_module_sidebars
 
 		frappe.set_user("Administrator")
 		sidebars = get_module_sidebars()
-		self.assertIn("RxPharm", sidebars)
-		owner = build_entity_module_map(sidebars)
-		for dt in ("Item", "Sales Invoice", "Purchase Receipt", "Rx Generic", "Rx Stock Count Session", "Rx Chronic Medication"):
-			self.assertEqual(owner.get(dt), "RxPharm", dt)
-		self.assertNotIn("Journal Entry", install.claimed())  # left to Accounts
+		for m in MODULES:
+			self.assertTrue(frappe.db.exists("Module Def", m), m)
+			self.assertIn(m, sidebars)
+		dock = frappe.get_doc("Dock", "rxpharm")
+		self.assertEqual([r.link_to for r in dock.items], MODULES)
+
+	def test_claims_open_under_rxpharm(self):
+		from frappe.boot import build_entity_module_map, get_module_sidebars
+
+		frappe.set_user("Administrator")
+		owner = build_entity_module_map(get_module_sidebars())
+		for dt, module in {
+			"Sales Invoice": "RxPharm Sell",
+			"Item": "RxPharm Stock",
+			"Purchase Receipt": "RxPharm Buy",
+			"Rx Health Check": "RxPharm Care",
+			"Journal Entry": "RxPharm Money",
+			"POS Closing Entry": "RxPharm Money",
+			"Rx Branch": "RxPharm Setup",
+		}.items():
+			self.assertEqual(owner.get(dt), module, dt)
+		self.assertIn("Journal Entry", install.claimed())
+		self.assertEqual(install.taken(), [])
+
+	def test_one_claim_each(self):
+		rows = frappe.db.sql(
+			"""select i.link_type, i.link_to, count(*) n from `tabSidebar Item` i join `tabSidebar` s on s.name = i.parent
+			where i.parenttype = 'Sidebar' and s.app = 'rxpharm' and i.is_default_module = 1
+			group by i.link_type, i.link_to having n > 1"""
+		)
+		self.assertEqual(rows, ())
 
 	def test_every_link_exists(self):
-		doc = frappe.get_doc("Sidebar", "RxPharm")
-		for row in doc.items:
-			if row.type != "Link" or row.link_type == "URL":
-				continue
-			dt = {"DocType": "DocType", "Report": "Report", "Page": "Page", "Dashboard": "Dashboard"}[row.link_type]
-			self.assertTrue(frappe.db.exists(dt, row.link_to), f"{row.label}: {row.link_type} {row.link_to}")
+		for m in MODULES:
+			for row in frappe.get_doc("Sidebar", m).items:
+				if row.type != "Link" or row.link_type == "URL":
+					continue
+				self.assertTrue(frappe.db.exists(KIND[row.link_type], row.link_to), f"{m}: {row.label}: {row.link_type} {row.link_to}")
 
 	def test_cards(self):
 		for fn in (dashboard.below_reorder, dashboard.expiring, dashboard.refills_due):

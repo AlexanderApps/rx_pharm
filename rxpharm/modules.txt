@@ -1,1 +1,7 @@
 RxPharm
+RxPharm Sell
+RxPharm Stock
+RxPharm Buy
+RxPharm Care
+RxPharm Money
+RxPharm Setup

@@ -1,0 +1,71 @@
+{
+ "creation": "2026-12-05 12:00:00.000000",
+ "docstatus": 0,
+ "idx": 0,
+ "modified": "2026-12-05 12:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "standard": 1,
+ "app": "rxpharm",
+ "doctype": "Dock",
+ "name": "rxpharm",
+ "user": "",
+ "items": [
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "house",
+   "link_to": "RxPharm",
+   "link_type": "Sidebar",
+   "title": "Home"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "store",
+   "link_to": "RxPharm Sell",
+   "link_type": "Sidebar",
+   "title": "Sell"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "package",
+   "link_to": "RxPharm Stock",
+   "link_type": "Sidebar",
+   "title": "Stock"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "shopping-cart",
+   "link_to": "RxPharm Buy",
+   "link_type": "Sidebar",
+   "title": "Buy"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "heart-pulse",
+   "link_to": "RxPharm Care",
+   "link_type": "Sidebar",
+   "title": "Care"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "wallet",
+   "link_to": "RxPharm Money",
+   "link_type": "Sidebar",
+   "title": "Money"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "settings",
+   "link_to": "RxPharm Setup",
+   "link_type": "Sidebar",
+   "title": "Setup"
+  }
+ ]
+}

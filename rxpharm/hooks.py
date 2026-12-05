@@ -18,5 +18,9 @@ add_to_apps_screen = [
 ]
 
 # says so when another app installed later would take doctypes from the RxPharm sidebar
+# rx_setup's limited desk (staff without Advanced) keeps this app's rail and Apps-screen icon:
+# RxPharm is the staff's desk
+rx_staff_desk = ["rxpharm"]
+
 after_migrate = "rxpharm.install.check_order"
 after_install = "rxpharm.install.check_order"
