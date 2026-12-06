@@ -9,7 +9,7 @@ Another RxPharm module may list it too, unclaimed: a sidebar that lists an entit
 import json
 import os
 
-NOW = "2026-12-05 17:10:00.000000"
+NOW = "2026-12-06 12:00:00.000000"
 L = lambda label, to, kind="DocType", icon=None, claim=True, **kw: dict(
 	type="Link", label=label, link_to=to, link_type=kind, icon=icon, claim=claim, **kw
 )
@@ -130,7 +130,9 @@ MODULES = {
 		"wallet",
 		[
 			L("Payment Entries", "Payment Entry", icon="wallet"),
-			L("Till Closings", "POS Closing Entry", icon="lock-keyhole"),
+			# POS Next's shifts (not ERPNext's POS Opening/Closing Entry, which POS Next doesn't use)
+			L("Till Openings", "POS Opening Shift", icon="lock-keyhole-open"),
+			L("Till Closings", "POS Closing Shift", icon="lock-keyhole"),
 			L("Journal Entries", "Journal Entry", icon="book-open"),
 			L("Credit Customers", "Rx Credit Customer", icon="credit-card"),
 			L("Statements", "Rx Statement Run", icon="mail"),

@@ -36,7 +36,8 @@ class TestRxPharm(IntegrationTestCase):
 			"Purchase Receipt": "RxPharm Buy",
 			"Rx Health Check": "RxPharm Care",
 			"Journal Entry": "RxPharm Money",
-			"POS Closing Entry": "RxPharm Money",
+			"POS Closing Shift": "RxPharm Money",  # POS Next's shifts
+			"POS Opening Shift": "RxPharm Money",
 			"Rx Branch": "RxPharm Setup",
 		}.items():
 			self.assertEqual(owner.get(dt), module, dt)
