@@ -9,7 +9,7 @@ Another RxPharm module may list it too, unclaimed: a sidebar that lists an entit
 import json
 import os
 
-NOW = "2026-12-06 12:00:00.000000"
+NOW = "2026-12-06 15:20:00.000000"
 L = lambda label, to, kind="DocType", icon=None, claim=True, **kw: dict(
 	type="Link", label=label, link_to=to, link_type=kind, icon=icon, claim=claim, **kw
 )
@@ -59,7 +59,6 @@ MODULES = {
 		[
 			L("Items", "Item", icon="package"),
 			L("Stock Entries", "Stock Entry", icon="arrow-left-right"),
-			L("Stock Advice", "stock-advice", "Page", "lightbulb"),
 			L("Count", "rx-count", "Page", "scan-barcode"),
 			L("Count Sessions", "Rx Stock Count Session", icon="clipboard-check"),
 			L("Batches", "Batch", icon="layers"),
@@ -75,8 +74,10 @@ MODULES = {
 			L("Demand Profiles", "Rx Demand Profile", icon="activity"),
 			L("Stock Advice Log", "Rx Stock Advice", icon="list-checks"),
 			S("Reports", "chart-column", closed=True),
+			L("Stock Advice", "stock-advice", "Page", "lightbulb"),
 			L("Stock Balance", "Stock Balance", "Report", "scale"),
 			L("Stock Usage", "Stock Usage", "Report", "chart-bar"),
+			L("Batch Item Expiry Status", "Batch Item Expiry Status", "Report", "calendar-clock"),
 			L("Expired and Damaged", "Expired and Damaged", "Report", "calendar-x"),
 			L("Count Variance", "Count Variance", "Report", "diff"),
 			L("Stock Cover", "Stock Cover", "Report", "gauge"),
