@@ -2,7 +2,7 @@
  "creation": "2026-12-06 15:20:00.000000",
  "docstatus": 0,
  "idx": 0,
- "modified": "2026-12-06 15:20:00.000000",
+ "modified": "2026-12-07 19:30:00.000000",
  "modified_by": "Administrator",
  "owner": "Administrator",
  "standard": 1,
@@ -105,6 +105,22 @@
    "link_type": "DocType",
    "link_to": "Rx Ping",
    "icon": "megaphone"
+  },
+  {
+   "added": 0,
+   "child": 0,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Deliveries",
+   "link_type": "Page",
+   "link_to": "rx-dispatch",
+   "icon": "truck"
   },
   {
    "added": 0,
