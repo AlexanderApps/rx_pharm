@@ -14,6 +14,9 @@ add_to_apps_screen = [
 		"logo": "/assets/rxpharm/images/rxpharm.svg",
 		"title": "RxPharm",
 		"route": "/desk/rx-home",
+		# desk users only: a website user (a courier on rx_delivery's driver page, a customer on the
+		# portal) isn't sent to the desk after login, but to their role's home page
+		"has_permission": "rxpharm.apps_screen.can_use",
 	}
 ]
 
