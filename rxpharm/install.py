@@ -40,7 +40,12 @@ def taken() -> list[tuple[str, str]]:
 
 # links to another app's page, report or doctype that RxPharm doesn't require: in the shipped
 # sidebar, taken out while that app isn't installed (a System Manager would see a dead link)
-OPTIONAL = {("Page", "mediscope"): "RxPharm Care", ("Page", "rx-dispatch"): "RxPharm Sell"}
+OPTIONAL = {
+	("Page", "mediscope"): "RxPharm Care",
+	("DocType", "RxPharmily MediScope Request"): "RxPharm Care",
+	("Page", "rx-dispatch"): "RxPharm Sell",
+	("Report", "Consolidated Price List"): "RxPharm Setup",  # rx_setup 1.140+
+}
 KIND = {"Page": "Page", "Report": "Report", "DocType": "DocType"}
 
 

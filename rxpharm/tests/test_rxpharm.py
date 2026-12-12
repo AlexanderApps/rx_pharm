@@ -89,3 +89,39 @@ class TestRxPharm(IntegrationTestCase):
 		labels = [r.label for r in frappe.get_doc("Sidebar", "RxPharm Care").items]
 		self.assertEqual(labels.index("MediScope"), labels.index("Patient Vitals") + 1)
 		frappe.db.rollback()
+
+	def test_every_rx_home_tile_has_a_sidebar(self):
+		"""What an Rx Home tile opens is claimed by an RxPharm sidebar (is_default_module), so it
+		opens there with its row selected, as from the awesomebar."""
+		import json
+		import os
+
+		from rx_setup.home.registry import all_tiles
+
+		claimed = set()
+		for m in MODULES:
+			folder = frappe.scrub(m)
+			path = frappe.get_app_path("rxpharm", folder, "sidebar", folder, f"{folder}.json")
+			for i in json.load(open(path))["items"]:
+				if i.get("type") == "Link" and i.get("is_default_module") and i.get("link_to"):
+					claimed.add((i["link_type"], i["link_to"]))
+			self.assertTrue(os.path.exists(path), path)
+		installed = set(frappe.get_installed_apps())
+		missing = []
+		for t in all_tiles():
+			if t["kind"] == "url" or (t.get("app") and t["app"] not in installed):
+				continue
+			target = t["target"]
+			if t["kind"] in ("list", "new"):
+				want = ("DocType", target)
+			elif t["kind"] == "report":
+				want = ("Report", target)
+			else:  # a desk route: a page, or a single doctype's slug (rx-setup-settings)
+				seg = target.split("/")[0]
+				doctype = frappe.db.get_value("DocType", {"name": ("like", seg.replace("-", " "))}, "name")
+				want = ("Page", seg) if frappe.db.exists("Page", seg) else ("DocType", doctype or seg)
+			if not frappe.db.exists(want[0], want[1]):
+				continue  # an optional app's screen that isn't on this site
+			if want not in claimed:
+				missing.append(f"{t['key']} → {want[0]} {want[1]}")
+		self.assertEqual(missing, [], "Rx Home tiles whose screen no RxPharm sidebar claims")
