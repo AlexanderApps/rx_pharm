@@ -125,3 +125,23 @@ class TestRxPharm(IntegrationTestCase):
 			if want not in claimed:
 				missing.append(f"{t['key']} → {want[0]} {want[1]}")
 		self.assertEqual(missing, [], "Rx Home tiles whose screen no RxPharm sidebar claims")
+
+	def test_every_rx_feature_has_a_sidebar(self):
+		"""Every screen of the Rx apps (doctypes that aren't tables, reports, pages) is in an
+		RxPharm sidebar, so staff never need another app's sidebar."""
+		import json
+
+		listed = set()
+		for m in MODULES:
+			folder = frappe.scrub(m)
+			for i in json.load(open(frappe.get_app_path("rxpharm", folder, "sidebar", folder, f"{folder}.json")))["items"]:
+				if i.get("link_to"):
+					listed.add(i["link_to"])
+		apps = [a for a in ("rx_setup", "rx_stock", "rx_care", "rx_delivery", "rx_pharmily") if a in frappe.get_installed_apps()]
+		modules = frappe.get_all("Module Def", {"app_name": ("in", apps)}, pluck="name")
+		missing = []
+		for doctype, extra in (("DocType", {"istable": 0}), ("Report", {}), ("Page", {})):
+			for name in frappe.get_all(doctype, {"module": ("in", modules), **extra}, pluck="name"):
+				if name not in listed and name not in ("rx-home", "rx-setup"):
+					missing.append(f"{doctype} {name}")
+		self.assertEqual(sorted(missing), [], "Rx screens missing from the RxPharm sidebars")

@@ -45,6 +45,17 @@ OPTIONAL = {
 	("DocType", "RxPharmily MediScope Request"): "RxPharm Care",
 	("Page", "rx-dispatch"): "RxPharm Sell",
 	("Report", "Consolidated Price List"): "RxPharm Setup",  # rx_setup 1.140+
+	# rx_delivery
+	("DocType", "Rx Delivery"): "RxPharm Sell",
+	("DocType", "Rx Courier"): "RxPharm Sell",
+	("DocType", "Rx Delivery Zone"): "RxPharm Sell",
+	("Report", "Deliveries"): "RxPharm Sell",
+	("Report", "Courier Performance"): "RxPharm Sell",
+	("DocType", "Rx Courier Cash-up"): "RxPharm Money",
+	("DocType", "Rx Delivery Settings"): "RxPharm Setup",
+	# rx_pharmily
+	("DocType", "RxPharmily MediScope Response"): "RxPharm Care",
+	("DocType", "RxPharmily Settings"): "RxPharm Setup",
 }
 KIND = {"Page": "Page", "Report": "Report", "DocType": "DocType"}
 
