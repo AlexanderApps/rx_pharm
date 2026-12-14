@@ -52,6 +52,7 @@ OPTIONAL = {
 	("Report", "Deliveries"): "RxPharm Sell",
 	("Report", "Courier Performance"): "RxPharm Sell",
 	("DocType", "Rx Courier Cash-up"): "RxPharm Money",
+	("Report", "Pay on Delivery Reconciliation"): "RxPharm Money",  # rx_delivery 0.11+
 	("DocType", "Rx Delivery Settings"): "RxPharm Setup",
 	# rx_pharmily
 	("DocType", "RxPharmily MediScope Response"): "RxPharm Care",
